@@ -6,10 +6,10 @@
 
 ## Use
 
-Python 3.10 or later, no dependency.
+Ubuntu 22.04 or later. Nothing to install: Python 3 comes with Ubuntu.
 
 ```bash
-python subnet_plan.py 192.168.10.0/24 office=60 cameras=10 link=1
+python3 subnet_plan.py 192.168.10.0/24 office=60 cameras=10 link=1
 ```
 
 ```text
@@ -20,21 +20,26 @@ python subnet_plan.py 192.168.10.0/24 office=60 cameras=10 link=1
 | link | 192.168.10.80/30 | 255.255.255.252 | 192.168.10.81 | 192.168.10.82 | 192.168.10.82 | 0 |
 ```
 
+Options:
+
+- `--vlan 10` numbers the VLANs 10, 20, 30...
+- `--csv` prints CSV for a spreadsheet
+- `--netplan enp3s0`, with `--vlan`, prints the Ubuntu network file that makes the machine the gateway of each VLAN
+
+```bash
+python3 subnet_plan.py 192.168.10.0/24 office=60 cameras=10 --vlan 10 --netplan enp3s0
+```
+
 ## Tests
 
 ```bash
-pip install pytest
-pytest
+sudo apt install python3-pytest python3-yaml
+python3 -m pytest
 ```
 
 ## Limits
 
-IPv4 only. The first address of each subnet is kept for the gateway. Allow for growth in the numbers you enter.
-
-## Next
-
-- VLAN numbers
-- Export to CSV
+IPv4 only. Check the netplan file with `sudo netplan try` before you apply it. The first address of each subnet is kept for the gateway. Allow for growth in the numbers you enter.
 
 ## Author
 

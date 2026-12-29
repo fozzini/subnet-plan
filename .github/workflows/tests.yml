@@ -2,11 +2,12 @@ name: tests
 on: [push, pull_request]
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install pytest
-      - run: pytest -q
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update && sudo apt-get install -y python3-pytest python3-yaml
+      # The Python and pytest that come with Ubuntu, as on a real machine
+      - run: /usr/bin/python3 -m pytest -q

@@ -1,5 +1,6 @@
 import ipaddress
 import pytest
+import yaml
 from subnet_plan import main, plan
 
 
@@ -30,3 +31,25 @@ def test_too_small():
 def test_bad_input(args):
     with pytest.raises(SystemExit):
         main(args)
+
+
+NEEDS = ["192.168.10.0/24", "office=60", "cameras=10"]
+
+
+def test_csv_with_vlan(capsys):
+    assert main([*NEEDS, "--vlan", "10", "--csv"]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0] == "name,subnet,mask,gateway,first,last,free,vlan"
+    assert lines[2] == "cameras,192.168.10.64/28,255.255.255.240,192.168.10.65,192.168.10.66,192.168.10.78,3,20"
+
+
+def test_netplan(capsys):
+    assert main([*NEEDS, "--vlan", "10", "--netplan", "enp3s0"]) == 0
+    vlan = yaml.safe_load(capsys.readouterr().out)["network"]["vlans"]["vlan20"]
+    assert vlan == {"id": 20, "link": "enp3s0", "addresses": ["192.168.10.65/28"]}
+
+
+@pytest.mark.parametrize("args", [["--netplan", "eth0"], ["--vlan", "4090"], ["--vlan", "0"]])
+def test_bad_vlan(args):
+    with pytest.raises(SystemExit):
+        main([*NEEDS, *args])
