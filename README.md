@@ -4,6 +4,8 @@
 
 🇫🇷 Découpe un réseau en sous-réseaux selon le nombre d'équipements de chaque groupe, et affiche le plan d'adressage sous forme de tableau.
 
+<p dir="rtl">🇸🇦 يقسّم الشبكة إلى شبكات فرعية حسب عدد الأجهزة في كل مجموعة، ويعرض خطة العناوين في جدول.</p>
+
 ## Use
 
 Ubuntu 22.04 or later. Nothing to install: Python 3 comes with Ubuntu.
